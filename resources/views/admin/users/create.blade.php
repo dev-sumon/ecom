@@ -21,7 +21,7 @@
                                 <label class="col-form-label col-md-3 col-sm-3  label-align">Name<span
                                         class="required">*</span></label>
                                 <div class="col-md-6 col-sm-6">
-                                    <input class="form-control" data-validate-length-range="6" data-validate-words="2"
+                                    <input class="form-control" data-validate-length-range="6" data-validate-words="2" value="{{old('name')}}"
                                         name="name" required="required" />
                                 </div>
                             </div>
@@ -43,8 +43,8 @@
                                 <div class="col-md-6 col-sm-6 ">
                                     <select class="form-control" name="role">
                                         <option selected hidden>Select Role</option>
-                                        <option value="admin">Admin</option>
-                                        <option value="user">User</option>
+                                        <option value="admin" {{(old('role') == 'admin')? 'selected' : '' }}>Admin</option>
+                                        <option value="user" {{(old('role') == 'user')? 'selected' : '' }}>User</option>
                                     </select>
                                 </div>
                             </div>
@@ -52,7 +52,7 @@
                                 <label class="col-form-label col-md-3 col-sm-3  label-align">Email<span
                                         class="required">*</span></label>
                                 <div class="col-md-6 col-sm-6">
-                                    <input class="form-control" name="email" class='email' required="required"
+                                    <input class="form-control" name="email" value="{{old('email')}}" class='email' required="required"
                                         type="email" />
                                 </div>
                             </div>
@@ -81,9 +81,9 @@
                                 </div>
                             </div>
                             <div class="field item form-group">
-                                <label class="col-form-label col-md-3 col-sm-3  label-align">Billing Address</label>
+                                <label class="col-form-label col-md-3 col-sm-3  label-align">Billing Address-1</label>
                                 <div class="col-md-6 col-sm-6 input-group" role="group">
-                                    <input type="text" name='billing_address[1][billing]' class="form-control">
+                                    <input type="text" name='billing_address[1][billing]'  value="{{old('billing_address*1*billing')}}" class="form-control">
                                     <span class="btn btn-info m-0 add-billing">+</span>
                                 </div>
                             </div>
@@ -92,7 +92,7 @@
                             <div class="field item form-group">
                                 <label class="col-form-label col-md-3 col-sm-3  label-align">Shipping Address-1</label>
                                 <div class="col-md-6 col-sm-6 input-group" role="group">
-                                    <input type="text" name='shipping_address[1][shipping]' class="form-control">
+                                    <input type="text" value="{{old('shipping_address*1*shipping')}}" name='shipping_address[1][shipping]' class="form-control">
                                     <span class="btn btn-info m-0 add-shipping">+</span>
                                 </div>
                             </div>
@@ -136,6 +136,29 @@
         });
         function removed(count){
                 $('#remove-'+count).remove();
+        }
+
+
+        $(document).ready(function(){
+            let count = 1;
+            $('.add-billing').on('click', function(){
+                count++;
+                let result =
+                        `
+                            <div class="field item form-group" id="remove_b-${count}">
+                                <label class="col-form-label col-md-3 col-sm-3  label-align">Billing Address-${count}</label>
+                                <div class="col-md-6 col-sm-6 input-group" role="group">
+                                    <input type="text" name='billing_address[${count}][billing]' class="form-control">
+                                    <span class="btn btn-danger m-0" onclick="removed_b(${count})" >x</span>
+                                </div>
+                            </div>
+                        `;
+                $('.billing').append(result);
+
+            });
+        });
+        function removed_b(count){
+                $('#remove_b-'+count).remove();
         }
     </script>
 @endpush
